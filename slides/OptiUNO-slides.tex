@@ -1,0 +1,389 @@
+\documentclass[xcolor=dvipsnames,aspectratio=169]{beamer} %
+
+\usepackage{etex}
+\usepackage{bm}
+\usepackage{bbm}
+\usepackage{hyphenat}
+%\usepackage{multimedia}
+
+\usepackage{xfrac}
+
+\usepackage{tikz,pgfplots,pgfplotstable,gnuplot-lua-tikz}
+\usetikzlibrary{external,calc,hobby,intersections,patterns,shapes}
+\pgfplotsset{compat=1.14}
+
+\input{include/header}
+\input{include/headerLocal}
+
+\usepackage[per-mode=symbol-or-fraction,binary-units=true,group-digits=integer,group-separator={,},group-four-digits=true]{siunitx}
+\DeclareSIUnit{\scm}{SCM}
+\DeclareSIUnit{\usd}{USD}
+
+\usepackage{rotate}
+\usepackage{BeamerColor}
+%\usepackage{amsthm, amsfonts, amsmath, amssymb, latexsym}
+
+%\renewcommand{\theenumii}{\theenumi.\arabic{enumii}}
+\input{ingredients_color_code.tex}
+\usepackage{tikz}
+
+\usepackage[absolute,overlay]{textpos}
+\usepackage{environ}
+\NewEnviron{globalization_mechanism}{%
+	\colorbox{mechanism_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\NewEnviron{globalization_strategy}{%
+	\colorbox{strategy_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\NewEnviron{constraint_relaxation}{%
+	\colorbox{constraint_relaxation_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\NewEnviron{subproblem}{%
+	\colorbox{subproblem_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\usepackage{listings}
+\xdefinecolor{highlight}{RGB}{121,92,173}
+
+%\usepackage{enumitem}
+% https://tex.stackexchange.com/questions/7032/good-way-to-make-textcircled-numbers/7045
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=1.5pt, color=white, fill=red] (char) {#1};}}
+
+\pgfplotsset{compat=1.15}
+
+\DeclareMathOperator*{\TV}{TV}
+
+\newcommand{\codes}[1]{{\textsf{\footnotesize #1}}}
+\newcommand{\cB} {\mbox{$\cal B$}}
+\newcommand{\cY} {\ensuremath{\mathcal{Y}}}
+\newcommand{\bmath}[1]{\mbox{\boldmath $ #1 $}}
+\newcommand{\E}{\mathbb{E}}
+
+\graphicspath{{./pics/},{./include/}}
+\usebackgroundtemplate{\includegraphics[width=\paperwidth]{ANLpiNormal.pdf}}
+
+%% \setbeamercolor{block title}{bg=LightSteelBlue,fg=blue}  % bg=background, fg= foreground
+%% \setbeamercolor{block body}{bg=azure1,fg=black}          % bg=background, fg= foreground
+
+\definecolor{ArgonneLogoBlue}{RGB}{4,146,210}
+\definecolor{ArgonneLiteBlue}{RGB}{202,214,246}%{176,196,222}
+\definecolor{ArgonneLogoRed}{RGB}{228,32,41}
+\definecolor{ArgonneLogoGreen}{RGB}{120,202,42}
+
+\setbeamerfont*{block title}{family=\sffamily,series=\bfseries} %,size=\Huge
+\setbeamercolor{block title}{bg=blue,fg=white}           % bg=background, fg= foreground
+\setbeamercolor{block body}{bg=blue!5!white,fg=black}
+\setbeamercolor{block title example}{bg=darkgreen,fg=white}
+\setbeamercolor{block body example}{bg=darkgreen!5!white,fg=black}
+\setbeamercolor{block title alerted}{bg=ArgonneLogoRed,fg=white}
+\setbeamercolor{block body alerted}{bg=ArgonneLogoRed!5!white,fg=black}
+
+% -- callout: light-blue commentary box (no title bar) --
+\definecolor{calloutbg}{HTML}{DBE7F2}
+\setbeamercolor{callout}{bg=calloutbg,fg=black}
+\newenvironment{callout}
+  {\par\smallskip\begin{beamercolorbox}[wd=0.97\textwidth,sep=6pt,leftskip=4pt]{callout}\small}
+  {\end{beamercolorbox}\par\smallskip}
+
+% -- code listings: light-gray box, blue left rule, small mono --
+\definecolor{codebg}{HTML}{EEF2F6}
+\definecolor{coderule}{HTML}{0082CA}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=leftline,
+  rulecolor=\color{coderule},
+  framerule=2.5pt,
+  xleftmargin=10pt,
+  aboveskip=6pt,belowskip=6pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate=%
+    {≤}{{$\leq$}}1 {×}{{$\times$}}1 {→}{{$\rightarrow$}}2
+    {⇒}{{$\Rightarrow$}}2 {‖}{{$\|$}}1 {∇}{{$\nabla$}}1
+    {λ}{{$\lambda$}}1 {μ}{{$\mu$}}1 {—}{{---}}1
+    {’}{{'}}1 {“}{{``}}1 {”}{{''}}1 {ä}{{\"a}}1 {≈}{{$\approx$}}1
+}
+
+% -- divider frame: optional kicker, title, lede --
+\newcommand{\Divider}[3]{%
+  \frame{\vfill\begin{center}
+    \def\dvkick{#1}\ifx\dvkick\empty\else{\small\color{darkyellow}\MakeUppercase{#1}}\\[1.5ex]\fi
+    {\Huge\color{blue}\textbf{#2}}\\[2.5ex]
+    \begin{minipage}{0.82\textwidth}\centering #3\end{minipage}
+  \end{center}\vfill}%
+}
+
+
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+
+\newcommand{\e}{\alert{Time}}
+\newcommand{\cA}{{\cal A}}
+\newcommand{\cN}{{\cal N}}
+\newcommand{\cS}{{\cal S}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\yy}{\green{\checkmark}}
+\newcommand{\nn}{\red{$\mathbf{\times}$}}
+\newcommand{\ObsPath}{\bm{p}}                   % observation path
+\newcommand{\admissible}{A_{\text{ad}}}
+\DeclareMathOperator{\DAE}{DAE}
+\newcommand{\pdesolutionoperator}[0]{\mathcal{F}}
+
+% -- ingredient status ticks (defined after the title page in the main deck) --
+\newcommand{\boldgreentick}{\textcolor{green!70!black}{\ding{52}}}
+\newcommand{\boldredx}{{\color{red}\ding{56}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\hypersetup{%
+  pdftitle={OptiUNO: Hunting Better Solver Configurations with an Evolutionary Search},%
+  pdfauthor={Sven Leyffer},
+  pdfsubject={Nonlinear Optimization, agentic AI, claude},
+  pdfkeywords={Nonlinear Optimization, agentic AI, claude},
+  colorlinks=true,
+  citecolor=Violet,
+  linkcolor=blue,
+  urlcolor=red }
+
+% -- TITLE PAGE --
+\title{OptiUNO: Hunting Better Solver Configurations}
+\subtitle{Capstone III --- Optimal Solvers for Nonlinearly Constrained Optimization}
+\date{September 14, 2026}
+\author{Sven Leyffer}
+\institute[Argonne]{{Argonne National Laboratory}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ... Title Page
+\setbeamertemplate{footline}{}
+{
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth]{TitleANLBlue}}
+  \frame{
+
+        \vspace{8ex}\titlepage%
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \includegraphics[width=\textwidth]{logoDOE}
+    \end{column}\hfill
+    \begin{column}{0.45\textwidth}
+      \scriptsize{Supported by Department of Energy: \\ Office of Science, \\
+        Advanced Scientific Computing Research (ASCR)}
+    \end{column}
+  \end{columns}
+  }
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setbeamertemplate{footline}{%
+  \makebox[\paperwidth]{\hfill\insertframenumber\ / \inserttotalframenumber\hfill}%
+  \vskip3pt% Adjust the bottom spacing if needed
+}
+
+\section{Capstone III: Optimal Solvers for Nonlinearly Constrained Optimization}
+
+%%%====================================================================%%%
+% Slide 1 : THE PROBLEM + THE PLAN
+%%%====================================================================%%%
+\Frame{Capstone III: The Plan --- Hunting Better Solver Configurations}{
+
+  \begin{callout}
+    UNO composes a solver at run time from interchangeable ingredients ---
+    \alert{$\sim$180--240 valid combinations, only \emph{two} presets
+      (\codes{filtersqp}, \codes{ipopt}) ever explored}. Prompted by
+    \RED{Nick Gould's question}: ``\emph{have you tried all the configurations?}''
+    \\[0.5ex]
+    Goal: \alert{find combinations that beat the presets} --- possibly
+    specialized per problem class.
+  \end{callout}
+
+  \begin{columns}
+    \begin{column}{0.54\textwidth}
+      \begin{block}{\bf The experiment \emph{is} an optimization problem}
+        \footnotesize
+        \bi
+        \item \BLUE{variables} = UNO \codes{run-time-options} (six ingredient keys)
+        \item \BLUE{objective} = \GREEN{reliability $\uparrow$} (fraction solved)
+          \alert{\&} \GREEN{cumulative CPU time $\downarrow$} (multi-objective)
+        \item \BLUE{optimizer} = \codes{openEvolve} (evolutionary search); \\
+          complete enumeration as fallback
+        \item \BLUE{test set} = Hock--Schittkowski (Vanderbei AMPL models)
+        \ei
+        \vspace{0.5ex}
+        The six searched ingredients:\\[0.3ex]
+        {\scriptsize
+          \colorbox{constraint_relaxation_color}{ineq.\ handling} (SQP / interior-point) $\bullet$
+          \colorbox{subproblem_color}{Hessian model} $\bullet$
+          \colorbox{subproblem_color}{inertia correction} $\bullet$
+          \colorbox{mechanism_color}{mechanism} (TR / LS) $\bullet$
+          \colorbox{strategy_color}{strategy} (filter / funnel / merit)}
+      \end{block}
+    \end{column}\hfill
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{\bf The trap: \alert{three} outcomes, not two}
+        \footnotesize
+        A configuration can be
+        \be
+        \item \RED{invalid} --- rejected outright
+        \item \alert{silently rewritten} --- UNO auto-overrides an ingredient;
+          the run \emph{looks} valid but tested something else
+        \item \GREEN{genuinely failed} --- ran, did not converge
+        \ee
+        The harness must tell them apart \\
+        (\BLUE{banner-based override detection}).
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \begin{callout}
+    Started from a \alert{planning-only repo} (README + paper) and scaffolded the
+    whole pipeline with the \textbf{files-not-chats} discipline:
+    \codes{CLAUDE.md} $\bullet$ \codes{plans/} $\bullet$ \codes{LOGBOOK.md} $\bullet$
+    \codes{STATUS.md}.
+  \end{callout}
+
+  \vspace{0.3ex}
+  {\footnotesize \BLUE{Phasing:}\;
+   option catalogue \RA test set \RA harness (classify) \RA
+   \codes{openEvolve} search \RA validate}
+}
+
+%%%====================================================================%%%
+% Slide 2 : EXECUTION + VALIDATION
+%%%====================================================================%%%
+\Frame{Execution: A Classifying Harness $+$ Evolutionary Search}{
+
+  \begin{columns}
+    \begin{column}{0.52\textwidth}
+      \begin{block}{\bf Test set \& harness}
+        \footnotesize
+        \bi
+        \item \alert{123 Hock--Schittkowski problems} (Vanderbei
+          \codes{.mod}$\to$\codes{.nl}); 4 excluded (\codes{myerf}/dead links)
+        \item Runner: \codes{uno\_ampl} subprocess $+$ watchdog --- parses
+          status / CPU / evaluations / composed-method banner
+        \item Classifier: \GREEN{solved / unsolved / timeout / invalid / crash}
+          \alert{$+$ silent-override detection}
+        \item UNO \codes{v2.8.0}: QP/LP $=$ \{BQPD, HiGHS\}, linear $=$ \{MUMPS, SSIDS\}
+        \ei
+      \end{block}
+      \begin{block}{\bf The search}
+        \footnotesize
+        \codes{openEvolve} 0.3.1 on the \alert{\codes{claude\_code} subscription
+          backend} (model \codes{sonnet}); MAP-Elites over
+        (reliability $\times$ CPU time), seeded with the \codes{filtersqp}
+        ingredients, \BLUE{150 iterations}.
+      \end{block}
+    \end{column}\hfill
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{\bf Validation vs.\ the UNO paper (arXiv:2406.13454)}
+        \begin{center}{\Large \GREEN{PASS}}\end{center}
+        \footnotesize
+        All 123 problems appear in the paper's tables; \alert{120/123 (97.6\%)}
+        solved/failed agreement for \emph{both} presets; $\sim$50 problems have
+        \emph{identical} objective-evaluation counts across the 2.2.0$\to$2.8.0 gap.
+        \\[0.3ex]{\scriptsize (v2.8.0 newly solves hs085/hs114.)}
+      \end{exampleblock}
+      \begin{callout}
+        \footnotesize \alert{Live surprise:} v2.8.0 \emph{accepts}
+        \codes{interior\_point}$+$\codes{TR} --- \RED{prohibited in the 2.2.0
+          paper} --- so all 240 nominal combinations are runnable.
+      \end{callout}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      \bf Baseline (R{=}10) & \bf Reliability & \bf Cum.\ CPU time \\
+      \midrule
+      preset \codes{filtersqp} & 0.976 (120/123) & 1.44\,s $\pm$ 0.12 \\
+      preset \codes{ipopt}     & \alert{0.984} (121/123) & 2.58\,s $\pm$ 0.30 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+}
+
+%%%====================================================================%%%
+% Slide 3 : CONCLUSIONS
+%%%====================================================================%%%
+\Frame{Conclusions: What the Search Found}{
+
+  \begin{center}
+    \scriptsize
+    \begin{tabular}{@{}ccl@{}}
+      \toprule
+      \bf Reliability & \bf Cum.\ CPU & \bf Ingredients (ineq / Hessian / inertia / mech / strategy) \\
+      \midrule
+      0.976 (120/123) & 1.33\,s & inequality\_constrained / exact / none / \BLUE{TR / fletcher\_filter} \;(seed) \\
+      \GREEN{0.967 (119/123)} & \GREEN{1.16\,s} & inequality\_constrained / exact / none / \alert{TR / funnel} \;--- \emph{new} \\
+      0.171 (21/123)  & 1.01\,s & \dots\ / \RED{primal\_dual} / LS / funnel \\
+      0.000 (0/123)   & 0.58\,s & \dots\ LSR1 / \RED{primal\_dual} / TR / waechter\_filter \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.58\textwidth}
+      \begin{block}{\bf Findings}
+        \footnotesize
+        \bi
+        \item \alert{No six-ingredient combo beats the \codes{filtersqp}
+            ingredients on reliability} (0.976).
+        \item \GREEN{Genuine discovery: TR $+$ funnel\_method}
+          (0.967 / 1.16\,s) --- \alert{$\sim$13\% faster}, $-1$ problem; in
+          \RED{no preset and not in the paper's strategy wheel}.
+        \item \codes{ipopt} preset (0.984) stays champion but is
+          \alert{unreachable in ingredient space} --- its $\sim$30
+          non-ingredient options carry it (best IP config 0.943 / 18.3\,s).
+        \item \RED{Dead region:} \codes{primal\_dual} inertia $\times$
+          \codes{inequality\_constrained} SQP $\to$ ``Algorithmic error''
+          almost everywhere.
+        \ei
+      \end{block}
+    \end{column}\hfill
+    \begin{column}{0.4\textwidth}
+      \begin{callout}
+        \footnotesize \BLUE{Method observation:} 156 evaluations $\to$ only
+        \alert{36 distinct configs}; front converged after $\sim$39. On a
+        240-point discrete space, evolutionary search spends most of its
+        budget on duplicates \RA \GREEN{complete enumeration is the natural
+          next step} (36/240 already cached).
+      \end{callout}
+      \begin{exampleblock}{\bf Files-not-chats made it possible}
+        \footnotesize
+        A multi-session, from-scratch experiment stayed \GREEN{resumable and
+          auditable}: \codes{CLAUDE.md} $\bullet$ \codes{plans/} $\bullet$
+        \codes{LOGBOOK.md} $\bullet$ \codes{STATUS.md}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+}
+
+\end{document}
