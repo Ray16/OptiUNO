@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-07-14_
+_Last updated: 2026-12-11_
 
 ## Current state
 
@@ -83,6 +83,11 @@ UNO** now exists. The remaining milestone is the batch/search harness that sweep
 
 ## Git
 
-- Generated `.nl` (faithful, untracked) and `<name>_presolve.nl` (staged renames); `problem_parser.py` /
-  `uno_runner.py` / `metadata.json` / `summary.csv` edits are working-tree changes. Nothing committed (per rule).
-  Decide git tracking for the ~210 MB × 2 `.nl` corpus (track vs. `.gitignore`, since both regenerate from `.mod`).
+- **On branch `main`**, 1 commit ahead of `origin/main` (`15caa686` "adding new files": `slides/` +
+  `CLAUDE.md` → `AGENTS.md`), **not yet pushed**. Recovered from a stuck `git pull --rebase` on 2026-12-11.
+- Backup branches: `quickrun-backup` (`c91318ea`, the old `quickRun/` → `quickRunBak/` rename incl. `.venv`,
+  kept off `main` because it would conflict with upstream's reorg) and `slides-wip` (= `main`, safe to delete).
+- Untracked: `quickRunBak/` (3,376 files of old run cache/logs/results, in no commit, so don't `git clean` or
+  `reset --hard`); now listed in `.gitignore`. Also untracked: `slides/SvenAndClaude26.tex`.
+- Note `pull.rebase=true`: pulling with local commits rebases them.
+- Still open: decide git tracking for the ~210 MB × 2 `.nl` corpus (both variants regenerate from `.mod`).

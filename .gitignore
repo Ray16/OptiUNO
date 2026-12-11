@@ -15,3 +15,6 @@ results/logs/*
 quickRun/harness/cache*
 quickRun/results/openevolve_output/logs/*.log
 quickRun/typescript
+
+# Local backup of old quickRun run data (cache/logs/results); kept on disk, not tracked
+quickRunBak/

@@ -298,3 +298,19 @@ is one level up, the two live path assignments were repointed to
 - Per rules: read-only inspection; used the **system** Python 3.12 (matplotlib 3.10.3; no graphviz)
   at the user's request rather than `quickRun/.venv`. No installs or environment changes; nothing
   committed.
+
+## 2026-12-11 — Git recovery: stuck pull-rebase → back on `main`
+
+- Found the repo on a detached HEAD **mid-rebase** (from `git pull`, `pull.rebase=true`): local `main`'s
+  unpushed commit `c91318ea` ("rename files", `quickRun/` → `quickRunBak/`, 10,602 files incl. `.venv`) was
+  being replayed onto `origin/main` (`d7a730f4`). Meanwhile commit `15caa686` ("adding new files": `slides/`
+  + `CLAUDE.md` → `AGENTS.md`) had been made on top of `origin/main`, on no branch.
+- A dry-run `git merge-tree` showed that finishing the rebase would give ~609 conflicts (upstream had already
+  reorganized `quickRun/` and stopped tracking `.venv`), so the rebase was not continued.
+- Actions (with user approval; no commits or pushes): `git branch quickrun-backup c91318ea`,
+  `git branch slides-wip 15caa686`, `git rebase --quit`, `git branch -f main 15caa686`, `git switch main`.
+- Result: `main` = `origin/main` + `15caa686` (ahead 1, not pushed). Old rename commit kept on
+  `quickrun-backup`. Untracked `quickRunBak/` (3,376 files of cache/logs/results) and
+  `slides/SvenAndClaude26.tex` were left untouched.
+- Added `quickRunBak/` to `.gitignore` (user request). The local backup data stays on disk and no longer shows
+  as untracked.
