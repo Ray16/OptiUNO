@@ -1,0 +1,1815 @@
+\documentclass[xcolor=dvipsnames,aspectratio=169]{beamer} % 
+
+\usepackage{etex}
+\usepackage{bm}
+\usepackage{bbm}
+\usepackage{hyphenat}
+%\usepackage{multimedia}
+
+\usepackage{xfrac}
+
+\usepackage{tikz,pgfplots,pgfplotstable,gnuplot-lua-tikz}
+\usetikzlibrary{external,calc,hobby,intersections,patterns,shapes}
+\pgfplotsset{compat=1.14}
+
+\input{include/header}
+\input{include/headerLocal}
+
+\usepackage[per-mode=symbol-or-fraction,binary-units=true,group-digits=integer,group-separator={,},group-four-digits=true]{siunitx}
+\DeclareSIUnit{\scm}{SCM}
+\DeclareSIUnit{\usd}{USD}
+
+\usepackage{rotate}
+\usepackage{BeamerColor}
+%\usepackage{amsthm, amsfonts, amsmath, amssymb, latexsym}
+
+%\renewcommand{\theenumii}{\theenumi.\arabic{enumii}}
+\input{ingredients_color_code.tex}
+\usepackage{tikz}
+
+\usepackage[absolute,overlay]{textpos}
+\usepackage{environ}
+\NewEnviron{globalization_mechanism}{%
+	\colorbox{mechanism_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\NewEnviron{globalization_strategy}{%
+	\colorbox{strategy_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\NewEnviron{constraint_relaxation}{%
+	\colorbox{constraint_relaxation_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\NewEnviron{subproblem}{%
+	\colorbox{subproblem_color}{
+		\parbox{0.97\hsize}{
+			\BODY
+		}
+	}
+}
+\usepackage{listings}
+\xdefinecolor{highlight}{RGB}{121,92,173}
+
+%\usepackage{enumitem}
+% https://tex.stackexchange.com/questions/7032/good-way-to-make-textcircled-numbers/7045
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=1.5pt, color=white, fill=red] (char) {#1};}}
+            
+\pgfplotsset{compat=1.15}
+
+\DeclareMathOperator*{\TV}{TV}
+
+\newcommand{\codes}[1]{{\textsf{\footnotesize #1}}}
+\newcommand{\cB} {\mbox{$\cal B$}}
+\newcommand{\cY} {\ensuremath{\mathcal{Y}}}
+\newcommand{\bmath}[1]{\mbox{\boldmath $ #1 $}}
+\newcommand{\E}{\mathbb{E}}
+
+\graphicspath{{./pics/},{./include/}}
+\usebackgroundtemplate{\includegraphics[width=\paperwidth]{ANLpiNormal.pdf}}
+
+%% \setbeamercolor{block title}{bg=LightSteelBlue,fg=blue}  % bg=background, fg= foreground
+%% \setbeamercolor{block body}{bg=azure1,fg=black}          % bg=background, fg= foreground
+
+\definecolor{ArgonneLogoBlue}{RGB}{4,146,210}
+\definecolor{ArgonneLiteBlue}{RGB}{202,214,246}%{176,196,222}
+\definecolor{ArgonneLogoRed}{RGB}{228,32,41}
+\definecolor{ArgonneLogoGreen}{RGB}{120,202,42}
+
+\setbeamerfont*{block title}{family=\sffamily,series=\bfseries} %,size=\Huge
+\setbeamercolor{block title}{bg=blue,fg=white}           % bg=background, fg= foreground
+\setbeamercolor{block body}{bg=blue!5!white,fg=black}                       
+\setbeamercolor{block title example}{bg=darkgreen,fg=white}           
+\setbeamercolor{block body example}{bg=darkgreen!5!white,fg=black}    
+\setbeamercolor{block title alerted}{bg=ArgonneLogoRed,fg=white}           
+\setbeamercolor{block body alerted}{bg=ArgonneLogoRed!5!white,fg=black}    
+
+% -- callout: light-blue commentary box (no title bar) --
+\definecolor{calloutbg}{HTML}{DBE7F2}
+\setbeamercolor{callout}{bg=calloutbg,fg=black}
+\newenvironment{callout}
+  {\par\smallskip\begin{beamercolorbox}[wd=0.97\textwidth,sep=6pt,leftskip=4pt]{callout}\small}
+  {\end{beamercolorbox}\par\smallskip}
+
+% -- code listings: light-gray box, blue left rule, small mono --
+\definecolor{codebg}{HTML}{EEF2F6}
+\definecolor{coderule}{HTML}{0082CA}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=leftline,
+  rulecolor=\color{coderule},
+  framerule=2.5pt,
+  xleftmargin=10pt,
+  aboveskip=6pt,belowskip=6pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate=%
+    {≤}{{$\leq$}}1 {×}{{$\times$}}1 {→}{{$\rightarrow$}}2
+    {⇒}{{$\Rightarrow$}}2 {‖}{{$\|$}}1 {∇}{{$\nabla$}}1
+    {λ}{{$\lambda$}}1 {μ}{{$\mu$}}1 {—}{{---}}1
+    {’}{{'}}1 {“}{{``}}1 {”}{{''}}1 {ä}{{\"a}}1 {≈}{{$\approx$}}1
+}
+
+% -- divider frame: optional kicker, title, lede --
+\newcommand{\Divider}[3]{%
+  \frame{\vfill\begin{center}
+    \def\dvkick{#1}\ifx\dvkick\empty\else{\small\color{darkyellow}\MakeUppercase{#1}}\\[1.5ex]\fi
+    {\Huge\color{blue}\textbf{#2}}\\[2.5ex]
+    \begin{minipage}{0.82\textwidth}\centering #3\end{minipage}
+  \end{center}\vfill}%
+}
+
+
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+
+\newcommand{\e}{\alert{Time}}
+\newcommand{\cA}{{\cal A}}
+\newcommand{\cN}{{\cal N}}
+\newcommand{\cS}{{\cal S}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\yy}{\green{\checkmark}}
+\newcommand{\nn}{\red{$\mathbf{\times}$}}
+\newcommand{\ObsPath}{\bm{p}}                   % observation path
+\newcommand{\admissible}{A_{\text{ad}}}
+\DeclareMathOperator{\DAE}{DAE}
+\newcommand{\pdesolutionoperator}[0]{\mathcal{F}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\hypersetup{%
+  pdftitle={A Personal Perspective on Practical Progress and Potential of Agentic AI in Scientific Computing},%
+  pdfauthor={Sven Leyffer},
+  pdfsubject={Nonlinear Optimization, agentic AI, claude},
+  pdfkeywords={Nonlinear Optimization, agentic AI, claude},
+  colorlinks=true,
+  citecolor=Violet,                         
+  linkcolor=blue,
+  urlcolor=red }
+
+% -- TITLE PAGE --
+\title{A Personal Perspective on Practical Progress and Potential of Agentic AI in Scientific Computing}
+\subtitle{ICIAM-IMI Symposium: Trends and Future of Mathematics in the AI Revolution}
+\date{September 14, 2026}
+\author{Sven Leyffer}
+\institute[Argonne]{{Argonne National Laboratory}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\pgfplotsset{compat=1.9} 
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ... Title Page
+\setbeamertemplate{footline}{}
+{
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth]{TitleANLBlue}}
+%  \frame{\vspace{8ex}\titlepage%
+  \frame{
+
+        \vspace{8ex}\titlepage%
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \includegraphics[width=\textwidth]{logoDOE}
+    \end{column}\hfill
+    \begin{column}{0.45\textwidth}
+      \scriptsize{Supported by Department of Energy: \\ Office of Science, \\
+        Advanced Scientific Computing Research (ASCR)}
+    \end{column}
+  \end{columns}
+  }
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\setbeamertemplate{footline}[frame number]{}
+\setbeamertemplate{footline}{%
+  \makebox[\paperwidth]{\hfill\insertframenumber\ / \inserttotalframenumber\hfill}%
+  \vskip3pt% Adjust the bottom spacing if needed
+}
+
+\Frame{The Genesis Mission of the Department of Energy}{
+
+}
+
+\Frame{AI Solving Long-Standing Math Problems}{
+
+
+  Jacobi-Conjecture \hfill Navier-Stokes Problem
+  
+}
+
+\Frame{A Personal Perspective on the AI Revolution}{
+
+  \begin{columns}
+  \begin{column}{0.5\textwidth}
+  \begin{exampleblock}{\bf Rick Stevens (Associate Lab Director)}
+    \begin{columns}
+      \begin{column}{0.75\textwidth}
+        ``We reproduced 500  papers'' \\[1ex]
+        ``What is your \alert{AI superpower}?''
+      \end{column}
+      \begin{column}{0.15\textwidth}
+        \includegraphics[width=\textwidth]{pi26-image12}
+      \end{column}
+    \end{columns}
+  \end{exampleblock}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+  \begin{exampleblock}{\bf Rob Ross (Dep. Div. Director)}
+    \begin{columns}
+      \begin{column}{0.75\textwidth}
+       ``A small group of people ... \\[1ex]
+        ... can have a \alert{big impact}''
+      \end{column}
+      \begin{column}{0.15\textwidth}
+        \includegraphics[width=\textwidth]{RobRoss}
+      \end{column}
+    \end{columns}
+  \end{exampleblock}
+  \end{column}
+  \end{columns}
+      
+  \vfill
+  {\bf Feels like the 1980 \ldots moving from mainframes to PC \ldots}
+
+  \vfill
+  \phantom{+}\hfill
+  \includegraphics[width=0.4\linewidth]{pi26-image14}\hfill
+  \includegraphics[width=0.3\linewidth]{IBM_PC_XT_color.jpg}\hfill
+  \phantom{+}
+  
+}
+
+% ========================================
+% FRAME: overview
+% ========================================
+\begin{frame}
+  \frametitle{Unifying Nonlinearly Constrained Optimization}
+  \tableofcontents
+\end{frame}
+
+\section{ClaudeCode as a Co-Scientist: Files-not-Chats}
+
+%%%====================================================================%%%
+% Slide 3
+\Frame{Getting to grips with Claude}{
+  \framesubtitle{Test-driving AI tools \dots}
+
+  \begin{block}{\bf Claude Code Hackathon @ Argonne}
+    \bi
+    \item \alert{60+} participants: \codes{claude}/skills/plans
+    \item Capstone: constrained derivative-free optimization (DFO)
+    \ei
+  \end{block}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \includegraphics[height=0.45\textheight]{pi26-image11}
+      \hfill\raisebox{0.5ex}{\includegraphics[height=0.2\textheight]{pi26-image16}}
+    \end{column}\hfill
+    \begin{column}{0.47\textwidth}
+      \includegraphics[width=\linewidth]{pi26-image15}\\[0.5ex]
+      {\scriptsize \codes{CLAUDE.md} snippet: design solver \& prove convergence}
+    \end{column}
+  \end{columns}
+}
+
+%%%====================================================================%%%
+\Frame{What is Claude Code?}{
+
+  An \textbf{agentic coding assistant} in your terminal: it reads and writes
+  files, runs commands you approve, and works through multi-step tasks the way you
+  would.
+  \bi
+  \item Not autocomplete --- it plans, reads context, edits files, runs tests.
+  \item You stay in control: every edit and command is reviewable.
+  \item Runs locally; nothing leaves your machine without your action.
+  \ei
+
+  \begin{callout}
+    Our framing throughout: \textbf{Claude Code as a co-scientist} --- a
+    collaborator who has read the manual for every library you use but needs you
+    to specify the problem precisely. The four files are how you brief it.
+  \end{callout}
+
+  \vfill
+  \begin{exampleblock}{\bf Routine work it absorbs}
+    Plotting helpers $\bullet$ parsing solver logs
+    $\bullet$
+    translating Pyomo $\leftrightarrow$ AMPL $\leftrightarrow$ Julia/JuMP
+    $\bullet$ \LaTeX-ing derivations to paper-ready form
+    $\bullet$ translating \LaTeX\ doc to \codes{Python}-code
+  \end{exampleblock}
+
+}
+
+%%%====================================================================%%%
+\begin{frame}[fragile]{How a session works}
+
+  {\large Everything Claude reads and writes in a session lives in one finite
+    buffer --- the \alert{context window}.}
+  \bi
+  \item Every prompt, file read, and tool output goes into the same window.
+  \item Large but bounded --- the context window is model-specific.
+  \item Near the limit, Claude Code \textbf{auto-compacts}: older messages are
+    summarized to make room.
+  \item Compaction is lossy --- details from early turns can fade. Keep anything
+    that matters on disk.
+  \ei
+
+  \begin{callout}
+    Long sessions are fine --- but because compaction is lossy, treat the running
+    conversation as ephemeral. Anything that matters belongs on disk.
+  \end{callout}
+
+\begin{lstlisting}[language=bash]
+# Pick from a list of past sessions
+claude --resume
+\end{lstlisting}
+
+Sessions are stored locally under \codes{\textasciitilde/.claude/projects/<hash>/}.
+They're plain files; you can grep them.
+
+\begin{callout}
+  \textbf{Don't lean on \codes{-{}-resume} to remember decisions} --- it's
+  brittle. 
+\end{callout}
+
+
+\end{frame}
+
+
+%%%====================================================================%%%
+\begin{frame}[fragile]{Anatomy of a good CLAUDE.md}
+
+\begin{lstlisting}[language=Python]
+# Project: Inertia-Corrected Interior-Point Method
+## Goal
+Develop a primal-dual IPM with inertia correction for nonconvex NLPs.
+## Stack
+- Python 3.11, Pyomo for modeling, casadi for AD where Pyomo is awkward
+- petsc4py for sparse linear algebra; mumps via PETSc as the default solver
+- pytest for tests; matplotlib for figures (semilog by default)
+## Commands
+- `pytest -q tests/`
+- `python bench/run.py --suite cutest_small`
+## Conventions
+- Variables: x (primal), y (eq mult), z (ineq mult). Use these names.
+- Tolerances default to 1e-8.
+- Never call scipy.optimize for constrained problems (see logbook/decisions.md).
+## Pointers
+- logbook/decisions.md  - solver and parameter choices
+- logbook/dead-ends.md  - things we tried and why they failed
+- docs/derivations.tex  - the math in publishable form
+\end{lstlisting}
+\end{frame}
+
+\Frame{Claude Code Development Cycle}{
+
+  \begin{enumerate}
+  \item \codes{plan}
+    Multi-step algorithmic work goes badly without a plan.
+    Plan mode forces Claude
+    to lay out every step before touching a file.
+  \item \codes init or create \codes{CLAUDE.md} ... how project works (stable)
+  \item Read plan, answer questions, save the plan to \codes{plans/}, execute
+  \item Record summary of plan in \codes{LOGBOOK.md} ... what we have learned
+  \item Record project status in \codes{STATUS.md} ... where we are right now
+  \end{enumerate}
+
+}
+
+%%%====================================================================%%%
+\begin{frame}[fragile]{Plans as artifacts: the four-file architecture}
+
+\footnotesize
+A plan is the fourth kind of file --- alongside CLAUDE.md, LOGBOOK.md, STATUS.md.
+
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.34\textwidth}@{}}
+  \toprule
+  \textbf{File} & \textbf{Says} & \textbf{Lifecycle} \\
+  \midrule
+  CLAUDE.md & How the project works & Stable; rarely edited \\
+  plans/<date>-<slug>.md & What's going to happen next & Created $\to$ active $\to$ executed/abandoned \\
+  LOGBOOK.md & What's been learned & Append-only; references plans by filename \\
+  STATUS.md & Where I am right now & Overwritten each session; points at active plan \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}
+project/         # or in project/.claude/
+|-- CLAUDE.md
+|-- LOGBOOK.md   # references plan outcomes
+|-- STATUS.md    # points at the active plan
+`-- plans/
+    |-- 2026-04-08-filter-linesearch.md   executed
+    |-- 2026-04-22-tikhonov.md            abandoned
+    `-- 2026-05-07-tao-implementation.md  active
+\end{lstlisting}
+\end{frame}
+
+%%%====================================================================%%%
+\Frame{Capstone: your code, your problem}{
+
+  {\large Open-ended time. Your code, your problem --- Claude as collaborator.
+    Or pick a provided brief:}
+
+  \vfill
+  \scriptsize
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \begin{description}
+      \item[BQPD-CPP] A thread-safe C++ port of Fletcher's robust QP solver.
+      \item[CUTEst-C] A clean, dependency-free C implementation of CUTEst.
+      \item[ConDFO] A derivative-free solver for constrained problems.
+      \item[OptiUNO] Run-time-configurable Newton-like solvers, hunting better combinations.
+      \item[PrecisionBench] Mixed-precision benchmarking for numerical linear algebra.
+      \end{description}
+    \end{column}\hfill
+    \begin{column}{0.48\textwidth}
+      \begin{description}
+      \item[SciCompSkills] A hallucination-resistant verified-literature-search skill.
+      \item[SolverBench] A reproducible benchmark of solvers \& preconditioners for PDEs.
+      \item[VoroMesh2D] Voronoi-based interstitial meshing in 2D.
+      \item[diffBLAS] Adapt differentiated BLAS routines to AD activity contexts.
+      \item[optSolverBench] Benchmark optimizers \& solvers for PDE-constrained optimization.
+      \end{description}
+    \end{column}
+  \end{columns}
+}
+
+
+\Frame{Try the Course!}{
+
+  \phantom{+}\hfill
+  \includegraphics[width=0.2\textwidth]{qr-101}
+  \hfill
+  \includegraphics[width=0.2\textwidth]{qr-skills}
+  \hfill\phantom{+}
+
+  \phantom{+}\hfill
+  ClaudeCode 101
+  \hfill
+  Research Skills
+  \hfill\phantom{+}
+
+  \vfill
+  \phantom{+}\hfill
+  \includegraphics[width=0.2\textwidth]{becky}
+  \hfill
+  \includegraphics[width=0.2\textwidth]{srini}
+  \hfill
+  \includegraphics[width=0.2\textwidth]{andreas}
+  \hfill\phantom{+}
+
+  \phantom{+}\hfill
+  Becky Durst
+  \hfill
+  Srini Eswar
+  \hfill
+  Andreas Wilkie
+  \hfill\phantom{+}
+  
+}
+
+%\section{optimization Research Capstones}
+
+\section{Capston I: Code Translation: {\tt f77} $\rightarrow$ {\tt C++}}
+\begin{frame}
+  \frametitle{Unifying Nonlinearly Constrained Optimization}
+  \tableofcontents[currentsection]
+\end{frame}
+
+
+\Frame{Capstone I: Translating a QP Solver}{
+
+  {\tt bqpd} solves quadratic programs (QPs)
+  \[
+  \begin{array}{ll}\dps
+    \mini_x \quad &  g^T x + \frac{1}{2} x^T H x \\
+    \st \quad     & l_A \leq  A^T x \leq u_A \\
+                 & l_x \leq x \leq u_x
+  \end{array}
+  \]
+  \bi
+  \item Important subproblem in nonlinear optimization (Newton's method)
+  \item Extremely robust solver written by Roger Fletcher
+    \be
+    \item Uses iterative refinement on linear subproblems
+    \item Handles degenerate constraints
+    \item Handles indefinite Hessians $H$ (local solution)
+    \item Efficient sparse/dense linear algebra
+    \item Aboyut 5,000 lines of {\tt f77} code
+    \ee
+  \ei
+
+  \alert{Design Issue: bqpd uses common blocks ... not thread-safe!}
+  
+}
+
+
+%%%====================================================================%%%
+% Slide 1 : THE PLAN
+%%%====================================================================%%%
+\Frame{Capstone I: The Plan --- a Faithful, Thread-Safe Port}{
+
+  \begin{callout}
+    Goal: \alert{a thread-safe {\tt C++} port of {\tt BQPD}} --- Fletcher's F77
+    active-set QP solver --- \alert{validated against the original} on {\tt avgas} and the
+    QPLIB instances, with a \alert{stretch goal of integrating into UNO}.
+  \end{callout}
+
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\bf The obstacle: it is not thread-safe}
+        \bi
+        \item Every mutable global is a labelled {\tt COMMON} block
+        \item \codes{/factorc/} has \alert{three} incompatible layouts \\
+          (\codes{denseL} / \codes{sparseL} / \codes{auxil}), associated by position
+        \item \RED{``the single sharpest edge''} of the whole port
+        \ei
+      \end{block}
+      \begin{block}{\bf Preserve the flexibility --- do not simplify it away}
+        \bi
+        \item dense/sparse pluggability (two orthogonal axes)
+        \item the flat \codes{ws}/\codes{lws} workspace map
+        \item the \codes{gdotx} Hessian-vector callback
+        \ei
+      \end{block}
+    \end{column}\hfill
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{\bf Design: object-orientation the F77 achieved by link-time swap}
+        \bi
+        \item Three pluggable \BLUE{seams} $\to$ {\tt C++} interfaces:
+          \be
+          \item \codes{MatrixA} \hfill (denseA / sparseA)
+          \item \codes{BasisFactorization} \hfill (denseL / sparseL)
+          \item \codes{HessianProduct} \hfill (replaces \codes{gdotx})
+          \ee
+        \item \codes{util.f} $\to$ a \codes{blas} namespace of templates
+        \item \codes{/factorc/} $\to$ \alert{two} backend structs, \alert{never unified}
+        \item one \codes{real} typedef (keep the precision switch)
+        \ei
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \begin{callout}
+    Governing rule: \alert{``Transliterate-first, then refactor under test.''}
+    \RED{Byte-exact trace matching makes redesign-first reckless.}
+  \end{callout}
+
+  \vspace{0.5ex}
+  {\footnotesize \BLUE{Phasing:}\;
+   scaffolding \RA blas \RA dense LP \RA dense QP \RA sparse \RA full \RA UNO}
+}
+
+%%%====================================================================%%%
+% Slide 2 : EXECUTION
+%%%====================================================================%%%
+\Frame{Execution: Vertical Slices, Each Gated by a Differential Test}{
+
+  {\large Every slice is transliterated, then checked \alert{bit-for-bit} against the
+    gfortran-compiled reference before the next begins.}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.54\textwidth}
+      \begin{block}{\bf The increments (2026-08-20 $\to$ 08-24)}
+        \footnotesize
+        \begin{tabular}{@{}llr@{}}
+          \bf slice & \bf ported & \bf checks \\
+          \hline
+          2  & \codes{util.f} $\to$ \codes{blas}      & \BLUE{1{,}281} \\
+          3a & \codes{denseA.f}                        & \BLUE{381} \\
+          3b & \codes{denseL.f} (14 routines)          & \BLUE{27{,}261} \\
+          3c & dense LP control flow                   & \GREEN{end-to-end} \\
+          4  & \codes{auxil.f} reduced Hessian         & \BLUE{9{,}416} \\
+          5  & \codes{sparseA.f} + \codes{sparseL.f}   & \BLUE{1{,}960} \\
+          6  & warm-start modes 0--2                   & \GREEN{regression} \\
+        \end{tabular}
+      \end{block}
+      \begin{callout}
+        The three big differential tests \alert{fail if a branch was never exercised} ---
+        each prints a coverage line.
+      \end{callout}
+    \end{column}\hfill
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{\bf Milestones}
+        \bi
+        \item First result: \codes{avgas} LP \GREEN{byte-for-byte} (slice 3c)
+        \item Dense QP complete $\to$ then \codes{sparseL.f} (2630 lines)
+        \item \alert{``Nothing is stubbed.''}
+        \ei
+      \end{exampleblock}
+      \begin{block}{\bf Right tool per altitude}
+        \footnotesize
+        \bi
+        \item Top-level \codes{solve()}: a \BLUE{state machine} \\
+          {\scriptsize (``user's choice over literal {\tt goto}'')}
+        \item Leaf \codes{re\_order}: \BLUE{literal gotos}, label-for-label
+        \ei
+      \end{block}
+      \begin{callout}
+        \footnotesize A reference-\emph{independent} invariant $\|Z^TGZ - R^TR\|$
+        (7.1e-15 / 3.6e-15) --- because no differential test
+        \alert{``can catch an error the two share.''}
+      \end{callout}
+    \end{column}
+  \end{columns}
+}
+
+%%%====================================================================%%%
+% Slide 3 : VALIDATION
+%%%====================================================================%%%
+\Frame{Validation: Byte-for-Byte, and Into UNO}{
+
+  \begin{exampleblock}{\bf The headline}
+    The port reproduces the reference \alert{byte for byte on every instance we have} ---
+    not merely token-for-token.
+  \end{exampleblock}
+
+  \bi
+  \item \codes{avgas} + five QPLIB QPs, all \BLUE{three} configurations
+    (\codes{qps} / \codes{qpd} / \codes{qpsd}), cold + warm modes 0--2
+  \item Up to $n = 840$, $m = 2240$, \alert{1317 pivots}, recursion level 21
+  \ei
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.52\textwidth}
+      \begin{block}{\bf Stretch goal reached: a native UNO solver}
+        \bi
+        \item \codes{BQPD-CPP} added to UNO \alert{alongside} the Fortran \codes{BQPD}
+        \item \GREEN{No {\tt COMMON} globals; no pointer smuggling through \codes{lws}}
+        \item ``exposes no \codes{bqpd\_}/\codes{gdotx\_} symbols \dots \\
+          the whole point of the object API''
+        \ei
+      \end{block}
+    \end{column}\hfill
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{\bf Full HS corpus (124 problems)}
+        \begin{center}
+          {\Large \alert{121 matched, 0 divergences}}
+        \end{center}
+        objective, iterations, \emph{and} subQP/fevals all \GREEN{identical} to the
+        Fortran leg\\[0.5ex]
+        {\scriptsize (3 non-solutions fail identically on both legs)}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+}
+
+%%%====================================================================%%%
+% Slide 4 : LESSONS LEARNED
+%%%====================================================================%%%
+\Frame{Lessons Learned}{
+
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\bf Fidelity over cleanup}
+        \bi
+        \item A suspected reference bug is transcribed verbatim: \\
+          \alert{``Do not `fix'.''} --- trace parity depends on it
+        \item UB-in-{\tt C++} reads (harmless in Fortran) all \GREEN{seeded}
+        \item Double-accumulation order can \alert{flip a \codes{$\le$ tol} test}
+        \ei
+      \end{block}
+      \begin{block}{\bf Tests earn their keep}
+        \bi
+        \item \codes{strtol("1.")}$\to$1 defect: \\
+          \RED{``the port was reading garbage, not warm-starting''}
+        \item a missing \codes{rexch} in \codes{start\_up}, found by the state diff
+        \ei
+      \end{block}
+    \end{column}\hfill
+    \begin{column}{0.48\textwidth}
+      \begin{callout}
+        Honesty discipline: \alert{``Report any discrepancy plainly \dots do not paper over
+        one by loosening a tolerance.''}
+      \end{callout}
+      \begin{callout}
+        Push back on the premise: \\
+        \alert{``The request framed this as `the flexibility of using sparseL with denseA'.
+        It is the other way round''} --- only \BLUE{three} of four A/L combinations can exist.
+      \end{callout}
+      \begin{exampleblock}{\bf Files-not-chats made it possible}
+        \codes{CLAUDE.md} $\bullet$ \codes{plans/} $\bullet$ \codes{LOGBOOK.md} $\bullet$
+        \codes{STATUS.md} \\
+        A multi-week, multi-session port stayed \GREEN{resumable and auditable}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+}
+
+
+
+\section{Capstone II: Algorithm Design and Theorem Proving with Claude}
+
+\begin{frame}
+  \frametitle{Unifying Nonlinearly Constrained Optimization}
+  \tableofcontents[currentsection]
+\end{frame}
+
+
+%%%====================================================================%%%
+% Slide 3
+\Frame{Getting to grips with Claude}{
+  \framesubtitle{Test-driving AI tools \dots}
+
+  \begin{block}{\bf Claude Code Hackathon @ Argonne}
+    \bi
+    \item \alert{60+} participants: \codes{claude}/skills/plans
+    \item Capstone: constrained derivative-free optimization (DFO)
+    \ei
+  \end{block}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \includegraphics[height=0.42\textheight]{pi26-image11}
+      \hfill\raisebox{0.5ex}{\includegraphics[height=0.13\textheight]{pi26-image16}}
+    \end{column}\hfill
+    \begin{column}{0.47\textwidth}
+      \includegraphics[width=\linewidth]{pi26-image15}\\[0.5ex]
+      {\scriptsize \codes{CLAUDE.md} snippet: design DFO solver \RA prove convergence}
+    \end{column}
+  \end{columns}
+}
+
+%%%====================================================================%%%
+% Slide 4
+\Frame{Math gaps that limit AI}{
+  \framesubtitle{Proving theorems with AI \dots}
+
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \includegraphics[width=\linewidth]{pi26-image17}
+    \end{column}\hfill
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth]{pi26-image18}\\[0.5ex]
+      \begin{center}\alert{\bf Death by 17 algorithmic constants}\end{center}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \begin{alertblock}{\bf \$75 later\ldots a 20-page ``proof''}
+    \bi
+    \item Opus 4.8: \$75 tokens later \dots 20-page ``proof''
+    \item Fable 5: twice ran out of tokens \dots 16-page ``proof''
+    \ei
+  \end{alertblock}
+}
+
+%%%====================================================================%%%
+% Slide 5
+\Frame{Math gaps that limit AI}{
+  \framesubtitle{Checking proofs with AI \dots}
+
+  \begin{block}{\bf Fable 5 spawns 4 sub-agents (automatic)}
+    \dots missing formal harness, unlike code-generation
+  \end{block}
+
+  \vfill
+  \begin{center}
+    \includegraphics[width=0.92\textwidth]{pi26-image19}
+  \end{center}
+}
+
+%%%====================================================================%%%
+% Slide 6
+\Frame{Math gaps that limit AI}{
+  \framesubtitle{Beyond token proofs \dots}
+
+  \begin{columns}
+    \begin{column}{0.62\textwidth}
+      \bi
+      \item 2022 OpenAI/Meta high-school math
+      \item 2024 AlphaProof proves olympiad theorems in LEAN
+      \item 2025 DeepSeek-Prover-V2 for theorem proving
+      \item \dots algebraic proofs, lacking analysis skills for DOE/SC
+      \ei
+      \vfill
+      \begin{exampleblock}{}
+        ``We want to be in the business of \alert{understanding} the solution
+        (not just \emph{finding} it)''
+      \end{exampleblock}
+    \end{column}\hfill
+    \begin{column}{0.34\textwidth}
+      \centering
+      \includegraphics[width=0.85\linewidth]{pi26-image20}\\[2ex]
+      \includegraphics[height=0.32\textheight]{pi26-image21}
+    \end{column}
+  \end{columns}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\constraintmultipliers}{y}
+\newcommand{\boundmultipliers}{z}
+\section{Capston III: Optimal Solvers for Nonlinearly Constrained Optimization}
+
+ \begin{frame}
+      \frametitle{Unifying Nonlinearly Constrained Optimization}
+      \tableofcontents[currentsection]
+ \end{frame}
+
+\newcommand{\boldgreentick}{\textcolor{green!70!black}{\ding{52}}}
+\newcommand{\boldredx}{{\color{red}\ding{56}}}
+
+\Frame{Methods for Nonlinearly Constrained Optimization}{
+
+  \begin{columns}
+    \begin{column}{0.08\textwidth}
+    \end{column}
+    \begin{column}{0.8\textwidth}
+      \[    (\text{NLP}) \quad
+      \mini_{x \in \R^n} \;  f(x) \quad 
+      \st \quad c(x) = 0, \quad x \ge 0
+      \]
+    \end{column}
+    \begin{column}{0.08\textwidth}
+    \end{column}
+  \end{columns}
+  
+\vfill
+    
+    \begin{columns}
+        \begin{column}{0.63\textwidth}
+    \begin{minipage}{\textwidth}
+    {\bf Generic Double-Loop Optimization Framework} \vspace{1ex}
+
+    \SetAlgoVlined
+    \footnotesize
+    \KwData{initial point $(x^{(0)}, \constraintmultipliers^{(0)}, \boundmultipliers^{(0)})$;
+      set $k \gets 0$}
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+              Compute direction by solving \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+              Generate trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update $(x^{(k+1)}, \constraintmultipliers^{(k+1)}, \boundmultipliers^{(k+1)}) \gets (\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$\;
+          
+          Increment $k \gets k+1$ \;
+      } % end while OUTER
+      \KwResult{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$}
+    \end{minipage}
+        \end{column}%\pause
+        \begin{column}{0.36\textwidth}
+            \footnotesize
+            Ingredients of Double Loop:
+            \begin{enumerate}\itemsep2pt
+            \item \colorbox{constraint_relaxation_color}{constraint relaxation}: {\large \boldredx}\\
+              create feasible subproblems
+            \item \colorbox{subproblem_color}{subproblem}: \\ compute step towards sol$^n$
+            \item \colorbox{strategy_color}{globalization strategy}: \\ ensure convergence
+            \item \colorbox{mechanism_color}{globalization mechanism}: \\ modify step 
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+}
+
+
+
+%%%====================================================================%%%
+\Frame{\colorbox{subproblem_color}{Approx. Subproblem I}: Sequential Quadratic Programming \cite{PowMJD:78a}}{
+
+Sequential Quadratic Programming (SQP) for \alert{inequality} constraints
+\[    \mini_x \quad f(x) \qquad \st  \quad c(x) = 0, \quad \alert{x \geq 0} \]
+\vspace{-2ex}
+
+\begin{columns}
+\begin{column}{0.63\textwidth}
+\begin{block}{Quadratic Programming (QP) Subproblem}
+\[
+\begin{array}{ll}\dps
+   \mini_d \quad &  m^{(k)}(d) := g^{(k)^T} d + \frac{1}{2} d^T H^{(k)} d \\
+   \st \quad     & c^{(k)} + A^{(k)^T} d = 0 \\
+                 & \alert{x^{(k)} + d \geq 0},
+\end{array}
+\]
+New iterate $x^{(k+1)} = x^{(k)} + d$, and $y^{(k+1)}$ multipliers
+\end{block}
+\end{column}
+\begin{column}{0.33\textwidth}
+      \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \tiny
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+            Solve \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+            
+              for trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update iterate \& $k \gets k+1$ \;
+      } % end while OUTER
+    \end{minipage}
+\end{column}
+\end{columns}
+
+
+\vfill
+\bi \itemsep2pt
+  \item Iterates $x^{(k)}$ and $y^{(k)}$ multiplier estimate at iteration $k=1,2,\ldots$
+  \item Funct$^n$ $f^{(k)} = f(x^{(k)})$; $c^{(k)} = c(x^{(k)})$; gradients $g^{(k)} = \nabla f^{(k)}$; $A^{(k)} = \nabla c^{(k)}$
+  \item  $H^{(k)} \simeq \nabla^2 {\cal L}(x^{(k)},y^{(k)}) = \nabla^2 f^{(k)} - \sum_i y_i^{(k)} \nabla^2 c_i^{(k)}$ approx Hessian of Lagrangian 
+\ei
+}
+
+
+%%%====================================================================%%%
+\Frame{\colorbox{subproblem_color}{Approx. Subproblem II}: Interior-Point Method}{
+
+  
+\[ \mini_x \; f(x) \quad \st \; c(x) = 0, \; \alert{x \geq 0} \]
+
+\begin{columns}
+\begin{column}{0.33\textwidth}
+      \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \tiny
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+            Solve \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+            
+              for trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update iterate \& $k \gets k+1$ \;
+      } % end while OUTER
+    \end{minipage}
+\end{column}
+  \begin{column}{0.63\textwidth}
+    \alert{Perturbation} to first-order (FO) system
+    \bi
+  \item \alert{Given $x^{(0)} > 0$ \& $z^{(0)}>0$} (interior points)
+  \item Algorithm maintains $x^{(k)} > 0$ and $z^{(k)}>0$
+    \ei
+    \RA \alert{Perturb} complementarity, $X z = \alert{\mu} > 0$
+    \vfill
+  \end{column}
+\end{columns}
+
+\begin{columns}
+  \begin{column}{0.55\textwidth}
+    \begin{block}{\bf Primal-Dual System (nonlinear equations)}
+      \vspace{-1ex}\[
+      0 = F_{\mu}(x,y,z) 
+      = \left( \begin{array}{c}
+      	\nabla f(x) - \nabla c(x)^T y - z 		\\
+	c(x)  						\\
+	\alert{X z - \mu e}
+      \end{array}\right) 
+      \]
+      \alert{... $0<\mu \searrow 0$: barrier parameter}
+    \end{block}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \begin{block}{\bf Linearize System at $(x^{(k)},y^{(k)},z^{(k)})$}
+      \vspace{-1ex}
+      \[
+      \left[\begin{array}{ccc}
+	  H^{(k)}	& - A^{(k)}		& -I	\\
+	  A^{(k)^T}			& 0		& 0	\\
+	  \alert{Z^{(k)}}			& 0		& \alert{X^{(k)}}
+        \end{array} \right]
+      \bvec d_x \\ d_y \\ d_z \evec
+      = - F_{\mu}^{(k)}
+      \]
+      \alert{... safeguard $x^{(k+1)},z^{(k+1)} > 0$}
+    \end{block}    
+  \end{column}
+\end{columns}
+
+}
+
+\Frame{Linear Algebra in \colorbox{subproblem_color}{Approximate Subproblem Solves}}{
+
+  {Two linear algebra kernels in Newton-like methods}: \alert{differ in handling of $x \geq 0$}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \BLUE{Interior-Point Methhods}
+      \[
+      \left[\begin{array}{ccc}
+	  H^{(k)}	& - A^{(k)}		& -I	\\
+	  A^{(k)^T}			& 0		& 0	\\
+	  \alert{Z^{(k)}}			& 0		& \alert{X^{(k)}}
+        \end{array} \right]
+      \bvec d_x \\ d_y \\ d_z \evec
+      = - F_{\mu}^{(k)}
+      \]
+      {\small
+      \bi
+      \item \alert{Ill-conditioned} if $x_i^{(k)} \searrow 0$
+        \alert{\&} $x_i^{(k)} \searrow 0$ 
+      \item Well-conditioned if non-degenerate
+      \item \GREEN{Solve single system per iter}
+      \ei}
+    \end{column}\hfill \vline \hfill
+    \begin{column}{0.45\textwidth}
+      \BLUE{Active-Set Methods}
+      \[
+      \left[\begin{array}{ccc}
+	  H^{(k)}	& - A^{(k)} & \BLUE{I_{\cal{A}}} \\
+	  A^{(k)^T}	& 0	   &        0            \\
+          \BLUE{I_{\cal{A}}^T} & 0  &         0            
+        \end{array} \right]
+      \bvec d_x \\ d_y \\ d_{\cal A} \evec
+      = - b^{(k)}
+      \]
+      {\small \bi
+      \item Iterate over \BLUE{${\cal A}$ active set}
+      \item Rank-one (pivot) updates; \GREEN{stable}
+      \item \alert{Many pivots per Newton step}
+      \ei}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  Interior-point methods more amenable to iterative linear algebra\\
+  {\small ... constrained precond. \cite{keller2000constraint,bergamaschi2004preconditioning}}
+
+}
+
+
+\Frame{Methods for Nonlinearly Constrained Optimization}{
+
+  \begin{columns}
+    \begin{column}{0.08\textwidth}
+    \end{column}
+    \begin{column}{0.8\textwidth}
+      \[    (\text{NLP}) \quad
+      \mini_{x \in \R^n} \;  f(x) \quad 
+      \st \quad c(x) = 0, \quad x \ge 0
+      \]
+    \end{column}
+    \begin{column}{0.08\textwidth}
+    \end{column}
+  \end{columns}
+  
+\vfill
+    
+    \begin{columns}
+        \begin{column}{0.63\textwidth}
+    \begin{minipage}{\textwidth}
+    {\bf Generic Double-Loop Optimization Framework}  \vspace{1ex}
+
+    \SetAlgoVlined
+    \footnotesize
+    \KwData{initial point $(x^{(0)}, \constraintmultipliers^{(0)}, \boundmultipliers^{(0)})$;
+      set $k \gets 0$}
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+              Compute direction by solving \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+              Generate trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update $(x^{(k+1)}, \constraintmultipliers^{(k+1)}, \boundmultipliers^{(k+1)}) \gets (\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$\;
+          
+          Increment $k \gets k+1$ \;
+      } % end while OUTER
+      \KwResult{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$}
+    \end{minipage}
+        \end{column}%\pause
+        \begin{column}{0.36\textwidth}
+            \footnotesize
+            Ingredients of Double Loop:
+            \begin{enumerate}\itemsep2pt
+            \item \colorbox{constraint_relaxation_color}{constraint relaxation}: \boldredx\\
+              create feasible subproblems
+            \item \colorbox{subproblem_color}{subproblem}: {\large \boldgreentick} \\ compute step towards sol$^n$
+            \item \colorbox{strategy_color}{globalization strategy}: \\ ensure convergence
+            \item \colorbox{mechanism_color}{globalization mechanism}: \\ modify step 
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+}
+
+
+%%%====================================================================%%%
+\Frame{\colorbox{strategy_color}{Globalization Strategy} for Nonlinear Optimization}{
+
+    \begin{columns}
+        \begin{column}{0.3\textwidth}
+          \[ \text{(NLP)}  \left\{
+          \begin{array}{ll}\dps
+            \BLUE{\mini_x} & \quad \BLUE{f(x)} \\ 
+            \alert{\st}     & \quad \alert{c(x) = 0} \\
+            & \quad x \geq 0,
+          \end{array}\right. %\}
+          \]
+        \end{column}\hfill
+        \begin{column}{0.63\textwidth}
+    \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \footnotesize
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+              Compute direction by solving \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+              Generate trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update $(x^{(k+1)}, \constraintmultipliers^{(k+1)}, \boundmultipliers^{(k+1)}) \gets (\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$,  $k \gets k+1$ \;
+      } % end while OUTER
+    \end{minipage}
+        \end{column}%\pause
+    \end{columns}
+
+\vfill
+\begin{exampleblock}{\bf Globalization Strategy: Deciding when steps are acceptable} 
+Ensure convergence from \alert{any} starting point (\alert{global convergence} $\not =$ global minimum)
+\bi
+  \item Idea: monitor progress of iterates, $x^{(k)}$, to ensure global convergence
+  \item Cannot just use \BLUE{objective decreases $f(x^{(k)} + \alpha d^{(k)}) < f(x^{(k)})$}
+  \item Must also consider  constraint violation, i.e. \alert{$\| c(x) \| \to 0$}
+\ei
+\end{exampleblock}
+
+}
+
+%%%====================================================================%%%
+\Frame{\colorbox{strategy_color}{Globalization Strategy}: Penalty-Function Methods \cite{FleR:87}}{
+
+\[ \text{(NLP)} \qquad \mini_x \; f(x) \quad \st  \quad c(x) = 0, \quad x \geq 0 \]
+
+\vfill
+Combine objective and constraints, e.g. \colorbox{strategy_color}{\PURPLE{exact penalty problem}}
+\[
+  \text{(PenaltyNLP)} \qquad \mini_x \quad p_{\rho}(x) = f(x) + \colorbox{strategy_color}{$\PURPLE{\rho}$} \| c(x) \| \quad \st \quad x \geq 0,
+\]
+where \colorbox{strategy_color}{\PURPLE{$\rho>0$ is penalty parameter}}
+...  monitor progress of methods (descend in $p_{\rho}(x)$)
+
+\vfill
+\begin{theorem}[Equivalence of Local Minimizers]
+  If \PURPLE{penalty parameter sufficiently large} ($\rho > \| y^* \|_D$, where $\| \cdot \|_D$ is dual norm),\\
+  then local minimizers of (PenaltyNLP) are local minimizers of (NLP).
+\end{theorem}
+
+\vfill
+\alert{Snag:} $y^*$ optimal multiplier corresponding to $x^*$ (solution, which is unknown)
+
+
+
+}
+
+%%%====================================================================%%%
+\Frame{\colorbox{strategy_color}{Globalization Strategy}: Filter Methods}{
+
+\begin{columns}
+\begin{column}{0.7\textwidth}
+    \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \scriptsize
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+              Compute direction by solving \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+              Generate trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update $(x^{(k+1)}, \constraintmultipliers^{(k+1)}, \boundmultipliers^{(k+1)}) \gets (\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$,  $k \gets k+1$ \;
+      } % end while OUTER
+    \end{minipage}
+
+\pause 
+    
+\vspace{2ex}  
+\colorbox{strategy_color}{\BLUE{Filter ${\cal F}$}}: \BLUE{list of non-dominated pairs $(h^{(l)},f^{(l)})$}
+
+\bi
+ \item new \GREEN{$x^{(k+1)}$ acceptable to filter} ${\cal F}$, iff 
+  \be 
+    \item $\GREEN{h^{(k+1)}} \leq h^{(l)} \; \forall l \in {\cal F}$, or 
+    \item $\GREEN{f^{(k+1)}} \leq f^{(l)} \; \forall l \in {\cal F}$ 
+  \ee
+  \item<2-> \GREEN{remove redundant entries} 
+  \item<3-> \RED{reject new $x^{(k+1)}$}, 
+	   \RED{if $h^{(k+1)} > h^{(l)}$ \& $f^{(k+1)} > f^{(l)}$}
+\ei
+\end{column}
+\begin{column}{0.28\textwidth}
+\begin{overlayarea}{1.7in}{2in} 
+\only<1 | handout:0>{\includegraphics[width = 1.7in]{pics/Filter-1}}
+\only<2 | handout:1>{\includegraphics[width = 1.7in]{pics/Filter-2}}
+\only<3 | handout:0>{\includegraphics[width = 1.7in]{pics/Filter-3}}
+\only<4-| handout:0>{\includegraphics[width = 1.7in]{pics/Filter-5}}
+\uncover<4->{\PURPLE{$ p_{\rho}(x) = f(x) + \alert{\rho} \| c(x) \|$}}
+\end{overlayarea}
+\end{column}
+\end{columns}
+
+\vfill
+\uncover<4->{\RA often accept new $x^{(k+1)}$, even if \RED{penalty function increases}}
+}
+
+\Frame{Methods for Nonlinearly Constrained Optimization}{
+
+  \begin{columns}
+    \begin{column}{0.08\textwidth}
+    \end{column}
+    \begin{column}{0.8\textwidth}
+      \[    (\text{NLP}) \quad
+      \mini_{x \in \R^n} \;  f(x) \quad 
+      \st \quad c(x) = 0, \quad x \ge 0
+      \]
+    \end{column}
+    \begin{column}{0.08\textwidth}
+    \end{column}
+  \end{columns}
+  
+\vfill
+    
+    \begin{columns}
+        \begin{column}{0.63\textwidth}
+    \begin{minipage}{\textwidth}
+    {\bf Generic Double-Loop Optimization Framework}  \vspace{1ex}
+
+    \SetAlgoVlined
+    \footnotesize
+    \KwData{initial point $(x^{(0)}, \constraintmultipliers^{(0)}, \boundmultipliers^{(0)})$;
+      set $k \gets 0$}
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+              Compute direction by solving \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+              Generate trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update $(x^{(k+1)}, \constraintmultipliers^{(k+1)}, \boundmultipliers^{(k+1)}) \gets (\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$\;
+          
+          Increment $k \gets k+1$ \;
+      } % end while OUTER
+      \KwResult{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$}
+    \end{minipage}
+        \end{column}%\pause
+        \begin{column}{0.36\textwidth}
+            \footnotesize
+            Ingredients of Double Loop:
+            \begin{enumerate}\itemsep2pt
+            \item \colorbox{constraint_relaxation_color}{constraint relaxation}: \boldredx\\
+              create feasible subproblems
+            \item \colorbox{subproblem_color}{subproblem}: {\large \boldgreentick} \\ compute step towards sol$^n$
+            \item \colorbox{strategy_color}{globalization strategy}: {\large \boldgreentick}\\ ensure convergence
+            \item \colorbox{mechanism_color}{globalization mechanism}: \\ modify step 
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+}
+
+%%%====================================================================%%%
+\Frame{\colorbox{mechanism_color}{Globalization Mechanism} for Nonlinear Optimization}{
+
+\alert{Methods can fail if step is too small ... or too large}
+
+\vfill
+\begin{columns}
+\begin{column}{0.33\textwidth}
+  \footnotesize{indef. Hessian}
+
+  \hspace{-0.1in}\centering\includegraphics[width=\textwidth]{NewtonFail}
+
+  \alert{No descend direction}
+\end{column}
+\begin{column}{0.33\textwidth}
+  \footnotesize{cycle $-\sqrt{2/5} \; \leftrightarrow \; \sqrt{2/5}$.}
+
+  \centering\includegraphics[width=\textwidth]{NewtonEx}
+
+  \alert{Step too large}
+\end{column}
+
+\begin{column}{0.33\textwidth}
+      \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \tiny
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+            Solve \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+            
+              for trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update iterate \& $k \gets k+1$ \;
+      } % end while OUTER
+    \end{minipage}
+\end{column}
+
+\end{columns}
+
+\vfill
+\begin{exampleblock}{\bf Remedy if step cannot be accepted}
+Ensure descend in penalty function: $p_{\rho}(x^{(k+1)}) <  p_{\rho}(x^{(k)})$ or improvement in filter!
+\end{exampleblock}
+
+
+}
+
+%%%====================================================================%%%
+\Frame{\colorbox{mechanism_color}{Globalization Mechanism}  \cite{ConGouToin:00}}{
+
+\begin{columns}
+\begin{column}{0.6\textwidth}
+\be
+\item \GREEN{Line-Search Methods}: search in direction $d^{(k)}$
+  \bi
+  \item Find fraction, $\GREEN{\alpha=1,\frac{1}{2},\frac{1}{4}, \ldots}$, to get descend:
+    \[ p_{\rho}(x^{(k)}+ \GREEN{\alpha} d^{(k)}) <  p_{\rho}(x^{(k)}) \]
+  \item Need more than  ``$<$'' decrease: Wolfe-cond.
+  \ei
+\item \alert{Trust-Region Methods} ... restrict step:
+  \bi
+  \item Add \alert{region of trust of radius $\Delta_k$} to model:
+    \[
+    \begin{array}{ll}\dps
+      \mini_d \quad &  m^{(k)}(d) := g^{(k)^T} d + \frac{1}{2} d^T H^{(k)} d \\
+      \st \quad     & c^{(k)} + A^{(k)^T} d = 0 \\
+      & {x^{(k)} + d \geq 0}, \quad \alert{\| d \|_{\infty} \leq \Delta_k}
+    \end{array}
+    \]
+  \item \alert{$\Delta_k>0$ is radius} of Taylor expansion (
+  \ei
+\ee
+\end{column}
+\begin{column}{0.4\textwidth}
+
+
+  
+  \centering\includegraphics[width=0.8\textwidth]{wolf}
+
+  
+  \includegraphics[width=\textwidth]{QuadrTR1}
+\end{column}
+\end{columns}
+
+\vfill
+\BLUE{{\bf Theorem:} Both converge: steps eventually revert to steepest descend method.}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\Frame{How to write a nonlinear optimization solver (fast)}{
+
+
+  \begin{columns}
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}
+      \item \colorbox{subproblem_color}{Subproblem solver}: \colorbox{subproblem_color}{SQP} or \colorbox{subproblem_color}{IPM}
+       \begin{columns}
+         \begin{column}{0.5\textwidth}
+           {\tiny \[
+             \begin{array}{ll}\dps
+               \min_d \quad &  g^{(k)^T} d + \frac{1}{2} d^T H^{(k)} d \\
+               \stn \quad     & c^{(k)} + A^{(k)^T} d = 0, \quad
+                    \alert{x^{(k)} + d \geq 0},
+             \end{array}
+             \]}
+         \end{column}
+         \begin{column}{0.5\textwidth}
+           {\tiny \[
+             \left[\begin{array}{ccc}
+	         H^{(k)}	& - A^{(k)}		& -I	\\
+	         A^{(k)^T}			& 0		& 0	\\
+	         \alert{Z^{(k)}}			& 0		& \alert{X^{(k)}}
+               \end{array} \right]
+             \bvec d_x \\ d_y \\ d_z \evec
+             = - F_{\mu}^{(k)}
+             \]}
+         \end{column}
+       \end{columns}
+      \item  \colorbox{strategy_color}{Penalty function} or \colorbox{strategy_color}{filter}
+       \begin{columns}
+         \begin{column}{0.5\textwidth}
+           {\small \[
+             p_{\rho}(x) = f(x) + \alert{\rho} \| c(x) \|,
+             \]}
+         \end{column}
+         \begin{column}{0.5\textwidth}
+           {\includegraphics[width = 0.3\textwidth]{pics/Filter-1}}
+
+         \end{column}
+       \end{columns}           
+      \item \colorbox{mechanism_color}{Step-size control}\\
+        \includegraphics[width=0.3\textwidth]{wolf}\qquad
+        \includegraphics[width=0.4\textwidth]{QuadrTR1}
+     \end{enumerate}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{enumerate}
+        \setcounter{enumi}{3}
+        \item Implement, debug, test,  tune
+      \end{enumerate}
+      \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \scriptsize
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+            Solve \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+            
+              for trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update iterate \& $k \gets k+1$ \;
+      } % end while OUTER
+    \end{minipage}
+
+      \centering\pause
+      \vspace{2ex}
+      \centering\includegraphics[width=0.8\textwidth]{homer}
+
+      \vspace{2ex}
+      \alert{\bf Too many knobs?}
+    \end{column}
+  \end{columns}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% \section{UNO: A Framework for Nonlinear Optimization Methods}
+%%  \begin{frame}
+%%    \frametitle{Unifying Nonlinearly Constrained Optimization}
+%%    \tableofcontents[currentsection]
+%%  \end{frame}
+
+
+\Frame{UNO: A Chicago Pizza Tradition ...}{
+
+       \begin{tikzpicture}
+        \node (img1) {\includegraphics[width=0.5\textwidth]{pics/Uno2.jpg}};\pause
+        \node (img2) at (img1.south east)
+        {\includegraphics[width=0.35\textwidth]{pics/UNO-menue.jpeg}};\pause
+        \node (img3) at (img2.north east) {   \includegraphics[width=0.3\textwidth]{pics/Uno3.jpg}};
+        \node (img4) at (img3.south east) {   \includegraphics[width=0.3\textwidth]{pics/UNO5.jpg}};
+        \end{tikzpicture}
+
+}
+
+%\newcommand{\constraintmultipliers}{y}
+%\newcommand{\boundmultipliers}{z}
+\Frame{Four Generic Ingredients of a Nonlinear Optimizer \alert{OptiPizza}}{
+    
+    % https://latexref.xyz/_005calph-_005cAlph-_005carabic-_005croman-_005cRoman-_005cfnsymbol.html
+    \begin{enumerate}[\protect\circled{\arabic{enumi}}]\itemsep2pt
+    \item \colorbox{constraint_relaxation_color}{constraint relaxation}: constraint relaxation of Nonlinear Program (NLP)
+    \item \colorbox{subproblem_color}{subproblem}: local (approximate) model of relaxed {NLP}
+    \item \colorbox{strategy_color}{globalization strategy}: acceptance/rejection of trial iterate
+    \item \colorbox{mechanism_color}{globalization mechanism}: remedial action taken upon rejection
+    \end{enumerate}
+    
+    \vspace{0.2cm}
+    %\pause
+    
+    \begin{columns}
+        \begin{column}{0.63\textwidth}
+    \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    \footnotesize
+    \KwData{initial point $(x^{(0)}, \constraintmultipliers^{(0)}, \boundmultipliers^{(0)})$;
+      set $k \gets 0$}
+      \While{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ is \colorbox{strategy_color}{acceptable}}{
+              Compute direction by solving \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} \;
+              Generate trial iterate $(\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$ \;
+          }
+          \end{globalization_mechanism}
+          Update $(x^{(k+1)}, \constraintmultipliers^{(k+1)}, \boundmultipliers^{(k+1)}) \gets (\hat{x}^{(k)}, \hat{\constraintmultipliers}^{(k)}, \hat{\boundmultipliers}^{(k)})$\;
+          
+          Increment $k \gets k+1$ \;
+      } % end while OUTER
+      \KwResult{$(x^{(k)}, \constraintmultipliers^{(k)}, \boundmultipliers^{(k)})$}
+    \end{minipage}
+        \end{column}%\pause
+        \begin{column}{0.36\textwidth}
+            \footnotesize
+            Example Ingredients:
+            \begin{enumerate}
+[\protect\circled{\arabic{enumi}}]\itemsep2pt
+                   \item \colorbox{constraint_relaxation_color}{constraint relaxation}: \\ $\ell_1$ relaxation
+    \item \colorbox{subproblem_color}{subproblem}: \\LP/QP approx. or IPM
+    \item \colorbox{strategy_color}{globalization strategy}: \\ $\ell_1$ exact penalty function
+    \item \colorbox{mechanism_color}{globalization mechanism}: \\ line search or trust region
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\Frame{Hypergraph of Ingredient Combinations: \alert{OptiPizza} by UNO}{
+   
+   \begin{figure}[htbp!]
+   \centering
+   \includegraphics[width=0.8\columnwidth]{pics/hypergraph_full_standalone.pdf}
+   \end{figure}
+   \vspace{-0.4cm}
+   \begin{center}
+   %Each solver is a hyperedge among $3 \times 4 \times 3 \times 5 = 180$ possible paths
+   \end{center}
+}
+
+%%%====================================================================%%%
+\Frame{UNO: A Modern {\tt C++} Framework for Nonlinear Optimization Methods}{
+
+   \begin{itemize}\itemsep3pt
+   \item \textcolor{red}{Unifies} most state-of-the-art methods by \textcolor{red}{abstracting their workflows}
+   \item  \textcolor{red}{Fully modular and decentralized} solver \alert{... not all combinations make sense}
+   \item Allows \textcolor{red}{automatic combination} of five ingredients with \textcolor{red}{no programming effort} 
+   \end{itemize}
+   \begin{columns}
+     \begin{column}{0.33\textwidth}
+       \includegraphics[width=\textwidth]{pics/hypergraph_full_standalone.pdf}
+     \end{column}
+     \begin{column}{0.3\textwidth}
+       \centering\includegraphics[width=0.5\textwidth]{pics/Charlie_Vanaret.jpg}
+       \includegraphics[width=0.5\textwidth]{pics/arrow.png}
+     \end{column}
+     \begin{column}{0.33\textwidth}
+       \includegraphics[width=\textwidth]{pics/uno_wheel}
+     \end{column}
+   \end{columns}
+    
+   \begin{itemize}\itemsep3pt
+   \item \url{github.com/cvanaret/Uno} release v2.7.6 (AMPL/C/Fortran/Julia/Python)
+   \item Experimentation lab: practitioners can quickly implement \&  connect strategies
+   \item \textcolor{red}{Modern} tool, \textcolor{red}{expressive}, lightweight, \textcolor{red}{easily maintainable, and extensible}
+   \end{itemize}
+
+}
+
+\Frame{UNO Preset Solvers: S$\ell_1$QP, FilterSQP, IPOPT, ...}{
+%UNO has a number of preset solvers that closely match existing NLP solvers
+
+ \colorbox{constraint_relaxation_color}{constraint relaxation}; \colorbox{subproblem_color}{subproblem}; \colorbox{strategy_color}{global$^n$ strategy}; 
+\colorbox{mechanism_color}{global$^n$ mechanism}
+
+\begin{columns}
+    \begin{column}{0.31\textwidth}
+      \centering
+      \begin{minipage}{\textwidth}
+    \SetAlgoVlined
+    %\tiny
+    {\fontsize{4}{5}\selectfont 
+      \While{$ x^{(k)}$ not optimal}{
+          \begin{globalization_mechanism}
+          \Repeat{$\hat{x}^{(k)}$ is \colorbox{strategy_color}{acceptable}}{
+            Solve \colorbox{constraint_relaxation_color}{feasible} \colorbox{subproblem_color}{subproblem} for $\hat{x}^{(k)}$ \;
+          }
+          \end{globalization_mechanism}
+          Update iterate \& $k \gets k+1$ \;
+      } % end while OUTER
+      }
+    \end{minipage}      \pause
+      
+        \includegraphics[width=\textwidth]{pics/UNOSL1QP.png}
+%        filterSQP, S$\ell_1$QP, IPOPT
+    \end{column}
+    \begin{column}{0.31\textwidth}
+        \includegraphics[width=\textwidth]{pics/filter.png}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+        \includegraphics[width=\textwidth]{pics/UNO-IPOPT.png}
+    \end{column}
+\end{columns}
+}
+%%%====================================================================%%%
+\Frame{Performance of UNO Presets}{
+
+\centering\includegraphics[width=0.8\textwidth]{pics/performance_profile_presets.pdf}
+
+\vfill
+  Comparing UNO Presets and state-of-the-art solvers (number of function evaluations)
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions and Outlook}
+
+%%%====================================================================%%%
+\Frame{Conclusions: Nonlinearly Constrained Optimization}{
+
+  \begin{columns} 
+    \begin{column}{0.75\textwidth}
+    \begin{itemize}
+    \item Four ingredients of nonlinear optimization solvers \\
+    {\scriptsize \colorbox{constraint_relaxation_color}{constraint relax},
+    \colorbox{subproblem_color}{subproblem},
+    \colorbox{strategy_color}{global. strategy},
+    \colorbox{mechanism_color}{global. mechanism}}
+      
+  \item \alert{UNO: {\tt C++} framework for optimization}
+    ... \BLUE{Julia, python}
+    \bi
+      \item Re-implements standard solvers: IPOPT, filterSQP, ...
+      \item Extensible: S$\ell_1$QP, CASADI (optimal control)
+%      \item Funnel SQP for optimal control applications
+      \ei
+        \item \BLUE{Application in optimal experimental design}
+    \begin{itemize}
+        \item {Design optimal scanning trajectory ... nonlinear optimization}
+    \end{itemize}
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.25\textwidth} %[trim={left bottom right top},clip]
+        \centering
+        \includegraphics[width=0.8\textwidth]{pics/unoLogo.jpeg}
+        \includegraphics[width=0.8\textwidth]{pics/QR-UNO.png}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \includegraphics[width=0.2\textwidth]{pics/UNOSL1QP.png}\hfill
+  \includegraphics[width=0.7\textwidth]{pics/transient_both_3.png}
+%% \includegraphics[width=0.25\textwidth]{utilityD_no-markers}\hfill
+%% \includegraphics[width=0.5\textwidth]{pics/opt_free_ends_final.png}
+%\includegraphics[width=0.5\textwidth,trim={40 0 360 0},clip]{pics/opt_free_ends_final.png}
+
+%\includegraphics[width=0.3\textwidth]{fun-2}
+
+  
+}
+
+\Frame{Collaborators and Sponsors}
+{
+  \phantom{+}\hfill
+  \includegraphics[width=0.18\textwidth,trim={70 30 70 0},clip]{NicoleAretz.jpg}\hfill
+%  \includegraphics[width=0.18\textwidth]{David_Photo.PNG}\hfill
+  \includegraphics[width=0.18\textwidth,trim={30 0 30 0},clip]{pics/tlynn.jpg}\hfill
+  \includegraphics[width=0.18\textwidth]{pics/Charlie_Vanaret.jpg}
+  \hfill\phantom{+}
+
+
+
+  \phantom{+}\hfill
+  Nicole Aretz \hfill Thomas Lynn \hfill Charlie Vanaret
+  \hfill\phantom{+}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \includegraphics[width=\textwidth]{logoDOE}
+    \end{column}\hfill
+    \begin{column}{0.45\textwidth}
+      \scriptsize{Supported by Department of Energy: \\ Office of Science, \\
+        Advanced Scientific Computing Research (ASCR)}
+    \end{column}
+  \end{columns}
+
+}
+
+ 
+
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% \section{Funnel Methods for Global Convergence}
+
+%%  \begin{frame}
+%%    \frametitle{Nonlinearly Constrained Optimization}
+%%    \tableofcontents[currentsection]
+%%  \end{frame}
+
+
+%% %%%====================================================================%%%
+%% \Frame{Funnel (Tolerance Tube) Sequential Quadratic Programming}{
+
+%%   \begin{columns}
+%%     \begin{column}{0.7\textwidth}    
+%%       Sequential Quadratic Programming (SQP)
+%%       \[ \min_x \; f(x) \quad \stn \; c(x) = 0, \; x \geq 0 \]
+%%       ... solve sequence of \alert{trust-region} quadratic approximations
+%%       \[ \begin{array}{ll}
+%%         \dps \min_d & f_k + \nabla f_k^Td + \frac{1}{2} d^T H_k d \\
+%%         \stn  &  c_k + \nabla c_k^T d = 0 \\
+%%         & x_k + d \geq 0,  \quad \alert{\| d \|_{\infty} \leq \Delta_k}
+%%       \end{array}
+%%       \]
+%%     \end{column}
+%%     \begin{column}{0.25\textwidth}
+%%       \includegraphics[width=\textwidth]{fun-2}
+%%     \end{column}
+%%   \end{columns}
+
+%% \begin{columns}
+%%     \begin{column}{0.85\textwidth}
+%%   \bi
+%%   \item \alert{Idea:} Accept step $d$ in funnel
+%%     with sufficient reduction in $f$
+%%   \item Behaves like unconstrained optimizer near feasible set
+%%   \item No need for merit functions ... adapt funnel width
+%%   \item \alert{Critical} for applications that require feasibility, e.g. control
+%%   \ei
+%%     \end{column}
+%%     \begin{column}{0.12\textwidth}
+%%       \includegraphics[width=\textwidth]{pics/David_Photo.PNG}
+%%     \end{column}
+%% \end{columns}
+%%     \vspace{0.3cm}
+%%   \hfill ... with David Kiessling (Universit\"{a}t Freiburg)
+
+%% }
+
+%% %%%====================================================================%%%
+%% \Frame{Funnel (Tolerance Tube) for Convergence}{
+
+%% \begin{block}{\bf Two forms of progress: h-type and f-type steps}
+%%     \begin{description}
+%%         \item[f-type steps] predicted reduction  sufficiently positive \alert{\RA enforce reduction in $f(x)$}
+%%         \item[h-type steps] predicted reduction small or negative \alert{\RA reduce funnel width $\tau_{k+1}$}
+%%         \[
+%%         \tau_{k+1}=\max \left[\beta \tau_{k}, (1-\kappa)h\left(x_{k+1}\right)
+%% +\kappa h_{k}\right] 
+%%         \]
+%%     \end{description}
+%% \end{block}
+
+%% \def\scaling{1.1}
+%% \scalebox{\scaling}{\input{graphics/funnel_h_type}}
+%% \hfill
+%% \scalebox{\scaling}{\input{graphics/funnel_f_type}}
+%% \hfill
+%% \scalebox{\scaling}{\input{graphics/funnel_convergence}}
+
+%% \phantom{+}\qquad h-type \hfill f-type \hfill convergence
+
+
+%% \hfill ... see also \cite{curtis2017interior,zoppke1995tolerance}
+%% }
+%% % SQP (or other) method for step computation:
+%% % \[ \min_d \; f_k + \nabla f_k^Td + \frac{1}{2} d^T H_k d \quad
+%% % \stn  \; c_k + \nabla c_k^T d = 0 
+%% % \; x_k + d \geq 0,  \; \| d \|_{\infty} \leq \Delta_k
+%% % \]
+%% % Define predicted reduction in objective:
+%% % \[ \Delta m_k^f(d) := m^ff_k(0) - m_^f_k(d) = -\frac{1}{2}d^{T} W_k d - \nabla f_k^T d 
+%% % \]
+%% %%%====================================================================%%%
+%% \Frame{Funnel (Tolerance Tube) for Convergence}{
+
+%%   From filterSQP to funnelSQP (single new class) ... ingredient plot
+
+%%   \vspace{0.2cm}
+
+%%   \begin{columns}
+%%     \begin{column}{0.33\textwidth}
+%%       \includegraphics[width=\textwidth]{filter}
+%%     \end{column}\hfill
+%%     \begin{column}{0.2\textwidth}
+%%       \includegraphics[width=\textwidth]{filter1}
+      
+%%       \includegraphics[width=\textwidth]{funnel1}      
+%%     \end{column}\hfill
+%%     \begin{column}{0.33\textwidth}
+%%       \includegraphics[width=\textwidth]{funnel}
+
+%%       ... shorter, simpler code!
+%%     \end{column}
+%%   \end{columns}
+%%   \hfill \GREEN{... interpret as filter with single entry}
+%% }
+
+%% %%%====================================================================%%%
+%% \Frame{Extending UNO: Funnel (Tolerance Tube) for Convergence}{
+
+%%   Comparing filterSQP \& funnelSQP with UNO Presets (number of Hessian evaluations)
+
+%%   \vspace{0.4cm}
+  
+%%   \centering\includegraphics[width=0.62\textwidth]{Hessian_Evaluations.pdf}
+
+%% }
+
+\scriptsize
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{apalike}
+\bibliography{minlp,NLP}
+\end{document}
